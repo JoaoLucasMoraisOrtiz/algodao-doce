@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styled from 'styled-components'
-
-gsap.registerPlugin(ScrollTrigger)
+import { setupScrollReveal } from '../utils/scrollReveal'
 
 const Section = styled.section`
   background: ${({ theme }) => theme.colors.white};
@@ -233,17 +231,10 @@ export default function DepoimentosSection() {
   const quoteRef = useRef(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(leftRef.current.children, {
-        scrollTrigger: { trigger: leftRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, x: -40, duration: 0.75, stagger: 0.12, ease: 'power3.out',
-      })
-      gsap.from(quoteRef.current, {
-        scrollTrigger: { trigger: quoteRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, x: 40, duration: 0.85, ease: 'power3.out',
-      })
-    }, sectionRef)
-    return () => ctx.revert()
+    return setupScrollReveal(sectionRef.current, (reveal) => {
+      reveal(Array.from(leftRef.current?.children || []), { trigger: leftRef.current, x: -24, y: 0, duration: 0.55, stagger: 0.1 })
+      reveal(quoteRef.current, { trigger: quoteRef.current, x: 24, y: 0, duration: 0.6 })
+    })
   }, [])
 
   const handleChange = (i) => {

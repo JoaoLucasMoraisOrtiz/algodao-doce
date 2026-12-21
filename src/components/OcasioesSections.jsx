@@ -1,10 +1,7 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styled from 'styled-components'
 import { FaHeart, FaGraduationCap, FaStar, FaCalendarAlt } from 'react-icons/fa'
-
-gsap.registerPlugin(ScrollTrigger)
+import { setupScrollReveal } from '../utils/scrollReveal'
 
 const Section = styled.section`
   background: ${({ theme }) => theme.colors.black};
@@ -174,17 +171,10 @@ export default function OcasioesSections() {
   const cardsRef = useRef([])
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(topRef.current.children, {
-        scrollTrigger: { trigger: topRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, y: 36, duration: 0.7, stagger: 0.12, ease: 'power3.out',
-      })
-      gsap.from(cardsRef.current, {
-        scrollTrigger: { trigger: cardsRef.current[0], start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, y: 40, duration: 0.7, stagger: 0.1, ease: 'power3.out',
-      })
-    }, sectionRef)
-    return () => ctx.revert()
+    return setupScrollReveal(sectionRef.current, (reveal) => {
+      reveal(Array.from(topRef.current?.children || []), { trigger: topRef.current, y: 24, duration: 0.55, stagger: 0.1 })
+      reveal(cardsRef.current, { trigger: cardsRef.current[0], y: 28, duration: 0.55, stagger: 0.08 })
+    })
   }, [])
 
   return (

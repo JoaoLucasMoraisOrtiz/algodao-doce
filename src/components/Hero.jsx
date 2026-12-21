@@ -223,7 +223,7 @@ const HeroPhoto = styled.div`
   inset: 0;
   background-image:
     linear-gradient(120deg, rgba(10,10,10,0.7), rgba(10,10,10,0.38) 45%, rgba(10,10,10,0.7)),
-    url('/noiva-ez017.jpg');
+    url('/noiva-ez017.webp');
   background-size: cover;
   background-position: center 22%;
   z-index: 0;
@@ -367,15 +367,19 @@ export default function Hero() {
   const rightRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
 
-      tl.from('.hero-eyebrow',   { opacity: 0, x: -30, duration: 0.6 })
-        .from('.hero-headline',  { opacity: 0, y: 40, duration: 0.8 }, '-=0.3')
-        .from('.hero-sub',       { opacity: 0, y: 24, duration: 0.6 }, '-=0.5')
-        .from('.hero-btns',      { opacity: 0, y: 20, duration: 0.5 }, '-=0.4')
-        .from('.hero-stats',     { opacity: 0, y: 16, duration: 0.5 }, '-=0.3')
-        .from(rightRef.current,  { opacity: 0, x: 40, duration: 0.9 }, 0.1);
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out', clearProps: 'transform' } });
+
+      tl.from('.hero-eyebrow',  { x: -16, duration: 0.45 })
+        .from('.hero-headline', { y: 18, duration: 0.55 }, '-=0.3')
+        .from('.hero-sub',      { y: 14, duration: 0.45 }, '-=0.4')
+        .from('.hero-btns',     { y: 12, duration: 0.4 }, '-=0.3')
+        .from('.hero-stats',    { y: 10, duration: 0.4 }, '-=0.25')
+        .from(rightRef.current, { x: 20, duration: 0.6 }, 0.05);
     });
 
     return () => ctx.revert();
@@ -428,7 +432,7 @@ export default function Hero() {
         <BigLetter>A</BigLetter>
         <RightContent>
           <TagPill>
-            <TagLogo src="/LogoPreta.png" alt="Algodão Doce Noivas" />
+            <TagLogo src="/LogoPreta.webp" alt="Algodão Doce Noivas" decoding="async" fetchPriority="high" />
           </TagPill>
           <HeroQuote>
             Cada vestido conta uma história especial

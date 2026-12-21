@@ -1,10 +1,7 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styled from 'styled-components'
 import { FaWhatsapp, FaInstagram, FaMapMarkerAlt } from 'react-icons/fa'
-
-gsap.registerPlugin(ScrollTrigger)
+import { setupScrollReveal } from '../utils/scrollReveal'
 
 const Section = styled.section`
   background: ${({ theme }) => theme.colors.black};
@@ -222,17 +219,10 @@ export default function CTASection() {
   const actionRef = useRef(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(textRef.current.children, {
-        scrollTrigger: { trigger: textRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, x: -40, duration: 0.75, stagger: 0.1, ease: 'power3.out',
-      })
-      gsap.from(actionRef.current.children, {
-        scrollTrigger: { trigger: actionRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, y: 24, duration: 0.7, stagger: 0.1, ease: 'power3.out',
-      })
-    }, sectionRef)
-    return () => ctx.revert()
+    return setupScrollReveal(sectionRef.current, (reveal) => {
+      reveal(Array.from(textRef.current?.children || []), { trigger: textRef.current, x: -24, y: 0, duration: 0.55, stagger: 0.08 })
+      reveal(Array.from(actionRef.current?.children || []), { trigger: actionRef.current, y: 20, duration: 0.55, stagger: 0.08 })
+    })
   }, [])
 
   return (
@@ -284,6 +274,4 @@ export default function CTASection() {
     </Section>
   )
 }
-
-gsap.registerPlugin(ScrollTrigger)
 

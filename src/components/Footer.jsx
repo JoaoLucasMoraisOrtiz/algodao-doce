@@ -175,7 +175,7 @@ export default function Footer() {
         <TopBar>
           <BrandCol>
             <LogoWrap>
-              <LogoImage src="/LogoPreta.png" alt="Algodão Doce Noivas" />
+              <LogoImage src="/LogoPreta.webp" alt="Algodão Doce Noivas" loading="lazy" decoding="async" />
             </LogoWrap>
             <BrandDesc>Realizando sonhos, um vestido de cada vez. Mais de 30 anos de dedicação ao bem vestir.</BrandDesc>
             <SocialRow>

@@ -188,7 +188,7 @@ export default function Navbar() {
       <Nav $scrolled={scrolled}>
         <Inner>
           <LogoBlock href="#inicio">
-            <LogoImage src="/LogoPreta.png" alt="Algodão Doce Noivas" />
+            <LogoImage src="/LogoPreta.webp" alt="Algodão Doce Noivas" decoding="async" />
           </LogoBlock>
 
           <Links $open={menuOpen}>
