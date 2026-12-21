@@ -1,9 +1,6 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styled from 'styled-components'
-
-gsap.registerPlugin(ScrollTrigger)
+import { setupScrollReveal } from '../utils/scrollReveal'
 
 const Section = styled.section`
   background: ${({ theme }) => theme.colors.cream};
@@ -133,9 +130,10 @@ const GalleryItem = styled.div`
   .inner-img {
     position: absolute;
     inset: 0;
-    background-image: ${({ $image }) => `url(${$image})`};
-    background-size: cover;
-    background-position: top ${({ $focusY = '18%' }) => $focusY};
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center ${({ $focusY = '18%' }) => $focusY};
     transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   }
 
@@ -150,10 +148,10 @@ const GalleryItem = styled.div`
 `
 
 const items = [
-  { label: 'Vestido Noiva', ratio: '3/4', image: '/noiva-ez017.jpg', focusY: '14%' },
-  { label: 'Vestido Formatura', ratio: '4/3', image: '/vestido_festa_azul.jpg', focusY: '18%' },
-  { label: 'Vestido Debutante', ratio: '4/3', image: '/vestido_festa_rosa-bebe.jpg', focusY: '16%' },
-  { label: 'Vestido Social', ratio: '4/3', image: '/noiva-ez002.jpg', focusY: '20%' },
+  { label: 'Vestido Noiva', ratio: '3/4', image: '/noiva-ez017.webp', focusY: '14%' },
+  { label: 'Vestido Formatura', ratio: '4/3', image: '/vestido_festa_azul.webp', focusY: '18%' },
+  { label: 'Vestido Debutante', ratio: '4/3', image: '/vestido_festa_rosa-bebe.webp', focusY: '34%' },
+  { label: 'Vestido Social', ratio: '4/3', image: '/noiva-ez002.webp', focusY: '20%' },
   { label: 'Vestido Madrinha', ratio: '4/3', image: '/vestido-madrinha.webp', focusY: '18%' },
 ]
 
@@ -163,17 +161,10 @@ export default function GaleriaSection() {
   const gridRef = useRef(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(topRef.current.children, {
-        scrollTrigger: { trigger: topRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, y: 36, duration: 0.7, stagger: 0.12, ease: 'power3.out',
-      })
-      gsap.from(Array.from(gridRef.current.children), {
-        scrollTrigger: { trigger: gridRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, y: 40, duration: 0.7, stagger: 0.08, ease: 'power3.out',
-      })
-    }, sectionRef)
-    return () => ctx.revert()
+    return setupScrollReveal(sectionRef.current, (reveal) => {
+      reveal(Array.from(topRef.current?.children || []), { trigger: topRef.current, y: 24, duration: 0.55, stagger: 0.1 })
+      reveal(Array.from(gridRef.current?.children || []), { trigger: gridRef.current, y: 28, duration: 0.55, stagger: 0.06 })
+    })
   }, [])
 
   return (
@@ -190,8 +181,8 @@ export default function GaleriaSection() {
         </TopRow>
         <Grid ref={gridRef}>
           {items.map((item, i) => (
-            <GalleryItem key={i} $ratio={item.ratio} $image={item.image} $focusY={item.focusY}>
-              <div className="inner-img" />
+            <GalleryItem key={i} $ratio={item.ratio} $focusY={item.focusY}>
+              <img className="inner-img" src={item.image} alt={item.label} loading="lazy" decoding="async" />
               <div className="inner-overlay" />
               <span className="inner-label">{item.label}</span>
             </GalleryItem>
@@ -201,6 +192,4 @@ export default function GaleriaSection() {
     </Section>
   )
 }
-
-gsap.registerPlugin(ScrollTrigger)
 

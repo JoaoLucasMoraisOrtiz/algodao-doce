@@ -1,10 +1,7 @@
 import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styled from 'styled-components'
 import { FaWhatsapp, FaMapMarkerAlt } from 'react-icons/fa'
-
-gsap.registerPlugin(ScrollTrigger)
+import { setupScrollReveal } from '../utils/scrollReveal'
 
 const Section = styled.section`
   background: ${({ theme }) => theme.colors.cream};
@@ -165,7 +162,7 @@ const StatBox = styled.div`
   position: relative;
   z-index: 1;
   padding: 32px 24px;
-  background: ${({ $dark, theme }) => $dark ? 'rgba(255,255,255,0.03)' : 'transparent'};
+  background: ${({ $dark }) => $dark ? 'rgba(255,255,255,0.03)' : 'transparent'};
 
   .stat-num {
     font-family: ${({ theme }) => theme.fonts.heading};
@@ -218,17 +215,10 @@ export default function SobreSection() {
   const visualRef = useRef(null)
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(textRef.current.children, {
-        scrollTrigger: { trigger: textRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, x: -48, duration: 0.8, stagger: 0.1, ease: 'power3.out',
-      })
-      gsap.from(visualRef.current, {
-        scrollTrigger: { trigger: visualRef.current, start: 'top 82%', toggleActions: 'play none none none' },
-        opacity: 0, x: 48, duration: 0.9, ease: 'power3.out',
-      })
-    }, sectionRef)
-    return () => ctx.revert()
+    return setupScrollReveal(sectionRef.current, (reveal) => {
+      reveal(Array.from(textRef.current?.children || []), { trigger: textRef.current, x: -24, y: 0, duration: 0.55, stagger: 0.08 })
+      reveal(visualRef.current, { trigger: visualRef.current, x: 24, y: 0, duration: 0.6 })
+    })
   }, [])
 
   return (

@@ -1,10 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styled from 'styled-components'
 import { FaCut, FaHeart, FaGem } from 'react-icons/fa'
-
-gsap.registerPlugin(ScrollTrigger)
+import { setupScrollReveal } from '../utils/scrollReveal'
 
 const Section = styled.section`
   background: ${({ theme }) => theme.colors.white};
@@ -202,49 +199,13 @@ export default function DiferenciaisSection() {
   const cardsRef = useRef([])
 
   useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
+    return setupScrollReveal(sectionRef.current, (reveal) => {
       const topChildren = Array.from(topRef.current?.children || [])
       const cards = cardsRef.current.filter(Boolean)
 
-      if (topChildren.length) {
-        gsap.fromTo(
-          topChildren,
-          { autoAlpha: 0, y: 36 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.7,
-            stagger: 0.12,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: topRef.current,
-              start: 'top 82%',
-              once: true,
-            },
-          },
-        )
-      }
-
-      if (cards.length) {
-        gsap.fromTo(
-          cards,
-          { autoAlpha: 0, y: 48 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.75,
-            stagger: 0.14,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: cards[0],
-              start: 'top 82%',
-              once: true,
-            },
-          },
-        )
-      }
-    }, sectionRef)
-    return () => ctx.revert()
+      reveal(topChildren, { trigger: topRef.current, y: 24, duration: 0.55, stagger: 0.1 })
+      reveal(cards, { trigger: cards[0], y: 28, duration: 0.6, stagger: 0.1 })
+    })
   }, [])
 
   return (
@@ -274,6 +235,4 @@ export default function DiferenciaisSection() {
     </Section>
   )
 }
-
-gsap.registerPlugin(ScrollTrigger)
 
